@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>The Journey</title>
+ <link rel="stylesheet" href="mystyle.css">
+
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+</head>
+
+<body>
+
+ <header id="main-header">
+
+  <div class="nav-container">
+  
+   <a href="aboutme.html" class="menu-btn">
+
+    <img src="about_me2.png" alt="About Me">
+
+   </a>
+
+   <a href="index.html" class="logo-block">
+
+    <img src="website_logo.png" alt="VINCE MOSQUEDA">
+
+   </a>
+
+   <a href="gallery.html" class="search-btn">
+
+    <img src="the_gallery2.png" alt="The Gallery">
+
+   </a>
+
+  </div>
+
+ </header>
+
+    <div class="hero-container">
+
+     <div class="hero-text">
+
+      <h1>THE JOURNEY</h1>
+
+     <div class = "hero-subtext">
+
+      <p>"I am alive!" -Umiral </p>
+
+     </div>
+
+     </div>
+     
+    </div>
+
+
+    </div>
+
+    <div class="showcase1">
+
+        <div><img src="Spring in Action Contest.png" alt="Spring in Action"></div>
+
+    </div>
+
+    <div class="story2">
+
+     <img src="Leaf Chewer.png" alt="The Unnatural Natual Death">
+
+     <p>"It's been a long time ever since my greatest victory against my creator.
+     Once again the throne is all mine. No more tears afterwards!"</p>
+
+     
+    </div>
+
+    <div class="navigations">
+
+     <a href="gallery.html"><img src="the_gallery.png" alt=""></a> 
+     <a href="aboutme.html"><img src="about_me.png" alt=""></a>
+
+    </div>
+
+<footer class="footer">
+
+  <p>&copy; 2026 Vince Mosqueda. All rights reserved.</p>
+
+</footer>
+    
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      gsap.registerPlugin(ScrollTrigger);
+
+      const navContainer = document.querySelector("header");
+      if (!navContainer) return; // safety check
+
+      const moveHeader = gsap.quickTo(navContainer, "y", {
+        duration: 0.3,
+        ease: "power2.out"
+      });
+
+      ScrollTrigger.create({
+        start: "top top",
+        end: 99999,
+        onUpdate: (self) => {
+          if (self.direction === 1) {
+            moveHeader(-navContainer.offsetHeight); // scrolling down → hide
+          } else {
+            moveHeader(0);                          // scrolling up → show
+          }
+        }
+      });
+    });
+  </script>  
+</body>
+</html>

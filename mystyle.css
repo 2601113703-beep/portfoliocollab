@@ -1,0 +1,493 @@
+/* ============================================================
+   RESET
+   ============================================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+        radial-gradient(circle at 25% 15%, #d97d2e, transparent 55%),
+        radial-gradient(circle at 80% 85%, #901616, transparent 50%),
+        #245a2f;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(92deg, rgb(0 0 0 / .07) 0 2px, transparent 2px 9px),
+        repeating-linear-gradient(2deg, rgb(255 255 255 / .015) 0 1px, transparent 1px 40px);
+    z-index: 0;
+}
+
+header {
+    position: fixed;
+    z-index: 2;
+    padding: 20px;
+}
+
+.menu-btn img {
+    margin-left: -55px;
+    width: 35%;
+
+}
+
+.search-btn img{
+
+    margin-left: 670px;
+    max-width: 20%;
+    width: 20%;
+
+}
+
+.logo-block img{
+
+ width: 100%;
+
+
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #000;
+}
+
+
+.hero-container {
+
+    margin-top:5%;
+    position:relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('The Unnatural Natural Death.png');
+    background-size: cover;
+    background-position: middle;
+    background-repeat: no-repeat;
+
+}
+
+.about-me-hero-container {
+
+    margin-top:5%;
+    position:relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: linear-gradient(rgba(247, 255, 131, 0.774), rgba(0, 0, 0, 0.4)), url('aboutme.png');
+    background-size: cover;
+    background-size: 100%;
+    background-position:bottom;
+    background-repeat: no-repeat;
+
+}
+
+.hero-container p {
+
+    position: absolute;
+    width: 100%;
+    height: 50vh;
+    display: flex;
+    justify-content: right;
+    align-items: right;
+
+}
+
+.hero-subtext{
+
+letter-spacing: -0.025em;    
+font-size: 2.5vw;
+margin-left: -25px;
+
+}
+.hero-text{
+
+    color:#ffffff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 10vw;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.3em;
+    z-index: 10;
+    line-height: 0.74;
+
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    
+}
+
+.box-profile {
+
+    text-align: center;
+    font-size: 100px;
+    margin-top: 125px;
+    color:#000000;
+    
+}
+
+.content-box.box-profile p:has(strong) {
+ background-color: #ffd166;
+ padding: 2px 8px;
+ border-radius: 30px;
+ color: red;
+}
+
+
+.box-goals {
+    background-color: #fce4ec;
+    color: #880e4f;
+}
+
+h2 {
+    margin-top: 0;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    padding-bottom: 10px;
+}
+
+.box-profile h2 {
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+ul {
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.copy {
+    position: fixed;
+    top: 140px;               /* ← pushed below header so it doesn't overlap */
+    left: 20px;
+    color: #000;
+    background: rgb(255 255 255 / .7);
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    z-index: 3;
+}
+
+:root {
+    --table-bg: #2b2118;
+    --table-bg-2: #3a2d22;
+    --polaroid-bg: #faf8f3;
+    --card-w: 260px;
+    --card-h: 330px;
+}
+
+.scene {
+    margin-top:5%;
+    align-items: center;
+    position: relative;     
+    width: 100%;
+    height: 100vh;       
+    overflow: hidden;
+    padding-top: 40px; 
+    z-index: 1;
+}
+
+.polaroid {
+    position: absolute;
+    width: var(--card-w);
+    padding: 8px 8px 0;
+    background: var(--polaroid-bg);
+    border-radius: 4px;
+    cursor: pointer;
+    transition:
+        transform 0.5s cubic-bezier(.22, 1, .36, 1),
+        box-shadow 0.5s ease,
+        filter 0.4s ease;
+    will-change: transform;
+    transform-origin: center center;
+    top: var(--y, 20px);
+    left: var(--x, 20px);
+
+    --jitter-x: random(-10px, 10px);
+    --jitter-y: random(-10px, 10px);
+    --angle: random(-14deg, 14deg);
+    --shadow-x: random(-6px, 6px);
+    --shadow-y: random(5px, 14px);
+    --shadow-blur: random(10px, 22px);
+
+    transform: translate(var(--jitter-x), var(--jitter-y)) rotate(var(--angle));
+    box-shadow:
+        0 1px 1px rgb(0 0 0 / .15),
+        var(--shadow-x) var(--shadow-y) var(--shadow-blur) rgb(0 0 0 / .4);
+}
+
+.polaroid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #ccc;
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.polaroid .caption {
+    font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: .75rem;
+    color: #4a3f35;
+    text-align: center;
+    padding: 8px 3px 10px;
+    line-height: 1.2;
+    min-height: 2.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+    transform: translate(0, -6px) rotate(0deg) scale(1.08);
+    box-shadow:
+        0 2px 2px rgb(0 0 0 / .2),
+        0 22px 44px rgb(0 0 0 / .55);
+    z-index: 999;
+    outline: none;
+    filter: brightness(1.03);
+}
+
+.polaroid:focus-visible {
+    outline: 2px solid #e8c07a;
+    outline-offset: 4px;
+}
+
+/* Fallback when CSS random() is not supported */
+.no-random .polaroid {
+    --jitter-x: 0px;
+    --jitter-y: 0px;
+    --angle: var(--fallback-angle, 0deg);
+    --shadow-x: 0px;
+    --shadow-y: 8px;
+    --shadow-blur: 14px;
+}
+
+/* ============================================================
+   BADGE
+   ============================================================ */
+.badge {
+    position: fixed;
+    bottom: .8rem;
+    right: .8rem;
+    font-size: .7rem;
+    padding: .4rem .8rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / .55);
+    color: #f3e9d2;
+    backdrop-filter: blur(6px);
+    font-family: ui-monospace, monospace;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.badge.ok {
+    background: rgb(30 90 40 / .8);
+}
+
+.badge.fallback {
+    background: rgb(217 36 36 / .9);
+}
+
+@media (max-width: 900px) {
+    :root {
+        --card-w: 130px;
+        --card-h: 190px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --card-w: 105px;
+        --card-h: 155px;
+    }
+
+    .polaroid .caption {
+        font-size: .65rem;
+        padding: 6px 2px 8px;
+    }
+
+    .container {
+        flex-direction: column;
+        padding: 20px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8em;
+    }
+
+    .copy {
+        top: 110px;
+        font-size: 11px;
+    }
+}
+
+.showcase1 img{
+
+    margin-top:25px;
+    max-width: 100%;
+}
+.story2 {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 30px;
+}
+
+.story2 img {
+  max-width: 50%;
+  height: auto;
+  border-radius: 5px;
+  display: block;
+  margin:2%;
+}
+
+.story2 p{
+ 
+ 
+ margin-left:2%;
+ color:#ffffff;
+ display:grid;
+ font-size:250%;
+ text-align: justify;
+}
+
+#main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  /* The semi-transparent background seen in your image */
+  background-color: rgba(255, 253, 123, 0.719); 
+  backdrop-filter: blur(8px); /* Creates the frosted glass effect */
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 1000;
+  /* Hidden initially for the scroll effect */
+  transform: translateY(0);
+  transition: transform 0.4s ease-in-out;
+  
+}
+
+/* Container to align items left, center, right */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 70px; /* Normal height */
+  position: relative;
+}
+
+/* Button Styling */
+.nav-btn {
+  background: none;
+  border: none;
+  font-family: sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+}
+
+/* The Red Logo Block */
+.logo-block {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* Centers it perfectly */
+  background-color: #d11232; /* The red color from image */
+  height: 120px; /* Taller than the header to break out */
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Optional: subtle shadow */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.logo-block img {
+  max-height: 90px;
+}
+
+.genre{
+
+    display: flex;
+    justify-content: center;
+    align-items:center;
+    gap: 25%;
+    flex-wrap:wrap;
+
+}
+
+.genre img{
+
+  max-width: 250px;        /* Controls the size of the logos */
+  height: auto;            /* Keeps the aspect ratio intact */
+  display: block;
+}
+
+.navigations{
+
+ font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 30px;
+
+}
+
+.navigations img{
+
+ max-width: 100%;
+ margin: -7%;
+
+}
+
+.showcase {
+
+ display: flex;
+ background-color: #ffffff;
+
+}
+
+.showcase img {
+
+ max-width: 50%;
+ margin: 20px;
+ border-radius: 25px;
+}
